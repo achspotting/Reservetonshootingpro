@@ -1,5 +1,5 @@
 /* ach.spotting : ouvre l'app même sans réseau, et prend toujours la dernière version en ligne */
-const C="ach-spotting-v1", FILES=["./","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="ach-spotting-v2", FILES=["./","manifest.json","icon-192.png?v=2","icon-512.png?v=2","apple-touch-icon.png?v=2"];
 self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))); });
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("ach-spotting-")&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
